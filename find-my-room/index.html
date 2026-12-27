@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Find my room</title>
+<title>Find My Event</title>
 <meta name="claude:search" content="A phone wayfinding app for a convention at McCormick Place and the Hyatt Regency in Chicago. Answer four short questions to get matching events, browse the event schedule by day and time and pick a session, or choose a hall, room, food outlet or bazaar booth, choose the level you are on and the nearest spot or scan a sign, then follow a simplified map with left and right turns, read aloud if wanted, one level at a time. Plum screens with a pale map and a coral route. Unofficial. Also known as a venue map or indoor navigation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@ html,body{height:100%}[hidden]{display:none!important}
 main{max-width:560px;margin:auto;padding:20px 16px 32px}
 </style></head><body>
 <style>
-#list h1{font-size:34px;margin-bottom:14px}#list>p{color:var(--soft);margin:-6px 0 14px}
+#brand{font-size:20px;font-weight:800;color:var(--sun);margin-bottom:14px}#list h1{font-size:34px;margin-bottom:14px}#list>p{color:var(--soft);margin:-6px 0 14px}
 #find{min-height:54px;margin-bottom:12px}#find::placeholder{color:#70517a}
 #quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}
 #quick button{min-height:64px;background:var(--sun);color:var(--plum);font-size:18px}
@@ -27,7 +27,7 @@ main{max-width:560px;margin:auto;padding:20px 16px 32px}
 #rooms button{display:block;width:100%;text-align:start;min-height:56px;font-size:18px;margin-bottom:8px;padding-inline:16px}
 .back{background:none;padding-inline:0;color:var(--sun);min-height:44px}
 </style>
-<main id="list"><div id="tabs" role="group" aria-label="Menu"><button data-tab="you">For you</button><button data-tab="events">Events</button><button data-tab="places">Places</button></div>
+<main id="list"><header id="brand"><svg viewBox="0 0 560 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 124h560v16H0z" fill="#1a0621"/><path d="M238 124V86Q240 68 263 58Q286 68 288 86V124z" fill="#4b1c57"/><path d="M246 124V93Q247 81 263 74Q279 81 280 93V124z" fill="#371041"/><path d="M300 124V86Q302 68 325 58Q348 68 350 86V124z" fill="#4b1c57"/><path d="M308 124V93Q309 81 325 74Q341 81 342 93V124z" fill="#371041"/><path d="M424 124V86Q426 68 449 58Q472 68 474 86V124z" fill="#4b1c57"/><path d="M432 124V93Q433 81 449 74Q465 81 466 93V124z" fill="#371041"/><path d="M486 124V86Q488 68 511 58Q534 68 536 86V124z" fill="#4b1c57"/><path d="M494 124V93Q495 81 511 74Q527 81 528 93V124z" fill="#371041"/><path d="M354 124V65Q357 43 386 30Q415 43 418 65V124z" fill="#ffc9b8"/><path d="M364 124V70Q366 55 386 46Q406 55 408 70V124z" fill="#e8344e"/><path d="M373 124V78Q374 69 386 64Q398 69 399 78V124z" fill="#ffe7dd"/><path d="M354 124h64l34 16H320z" fill="#ffc9b8" opacity=".22"/><path d="M124 131H386" stroke="#e8344e" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><circle cx="116" cy="131" r="7" fill="#1668e3" stroke="#fff" stroke-width="2.5"/></svg><b>Find My Event</b></header><div id="tabs" role="group" aria-label="Menu"><button data-tab="you">For you</button><button data-tab="events">Events</button><button data-tab="places">Places</button></div>
 <button class="back" id="undo">Back</button><h1 id="ask">Where do you want to go?</h1><p id="hint"></p>
 <style>
 #tabs,#days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:12px}#tabs button{font-size:18px;min-height:52px;padding-inline:4px}
@@ -71,6 +71,28 @@ main{max-width:560px;margin:auto;padding:20px 16px 32px}
 <button id="next"></button>
 <div class="two"><button id="prev">Previous step</button><button id="lost">I'm lost</button></div>
 <label class="free" for="free"><input type="checkbox" id="free">Avoid escalators (stroller, wheelchair)</label></div></div>
+<style>
+:root{--card:#4a1c56;--line:#74477f}
+#brand{position:relative;height:132px;margin:-20px -16px 18px;background:var(--deep);overflow:hidden}
+#brand svg{position:absolute;inset:0;width:100%;height:100%}#brand b{position:absolute;left:16px;top:18px;font-size:30px;line-height:.98;width:4.2em;letter-spacing:-.02em;color:#fff}
+@media(min-width:592px){#brand{border-radius:0 0 22px 22px}}
+#list h1{font-size:33px;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}#list>p{font-size:16.5px;line-height:1.45}
+#tabs{border-radius:18px}#tabs button{border-radius:14px;font-weight:800}
+#days button,#quick button,#next,#say,.two button,#rooms button{border-radius:16px}
+#find{border-radius:16px;padding-left:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%2335113f' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='9.5' cy='9.5' r='6.5'/%3E%3Cpath d='M14.5 14.5 20 20'/%3E%3C/svg%3E") 16px 50%/22px no-repeat}
+#rooms button{background:var(--card)}#rooms h2{font-size:21px;letter-spacing:-.01em;margin:26px 0 10px}
+#rooms .ev{padding:16px 18px;margin-bottom:12px;font-size:19px;font-weight:800;line-height:1.22;letter-spacing:-.005em}
+#rooms .ev small{font-size:15.5px;line-height:1.5;margin-top:7px;letter-spacing:0}#rooms .ev small::first-line{color:var(--sun);font-weight:600}
+#rooms .ev .why{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);color:#fff;font-size:16px}
+#rooms .chips button{border-radius:28px;min-height:54px;border-color:var(--line);background:var(--card)}#rooms .chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+#rooms .go{background:#c91f3a;font-weight:800}#rooms .skip,#rooms .plain,#rooms .past{background:none}#rooms .skip{border-color:var(--line)}
+#rooms .past.ev{background:none}#rooms details,#org{border-color:var(--line)}
+#bar h1{letter-spacing:-.015em}#level{background:var(--card);border-radius:20px;padding:5px 13px;font-size:15px;font-weight:600}
+#panel{position:relative;background:var(--bg);border-radius:22px 22px 0 0;margin-top:-20px;padding-top:18px}
+#map{padding-bottom:24px}
+#count{font-size:15px;font-weight:600;color:var(--sun)}#now{letter-spacing:-.01em}#say{border-color:var(--line)}#next{font-weight:800}
+button{transition:transform .12s}button:active{transform:scale(.98)}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>{
 const PAGE='https://claude.ai/artifact/SV8g4UDqDNGfMkpdiajuTA';
@@ -212,19 +234,14 @@ function directions(p,to,label){
 }
 // Read aloud: recorded ElevenLabs clips in voice/, then Claude's voice where the app offers it, then the phone's own voice.
 const TTS=(async()=>{try{return await window.claude?.use?.('tts')||null}catch(e){return null}})();let voice=null;TTS.then(t=>voice=t);
-const words=s=>s.replace(/\bGB S/g,'Grand Ballroom S').replace(/\b([SN])(\d)(\d)(\d)(?: ?([A-E]+))?\b/g,(m,a,b,c,d,e)=>[a,b,c==='0'?'oh':c,d,...(e||'')].join(' ')).replace(/Booth ([A-M])(\d+)/,'Booth $1 $2').replace(/\b(Ballrooms?|Regency) (AB|CDE)\b/,(m,a,b)=>a+' '+[...b].join(' ')).replace(/Level 2\.5/g,'Level two and a half');
+const words=s=>s.replace(/\bGB S/g,'Grand Ballroom S').replace(/\b([SN])(\d)(\d)(\d)(?: ?([A-E]+))?\b/g,(m,a,b,c,d,e)=>[a,b,c==='0'?'oh':c,d,...(e||'')].join(' ')).replace(/Booth ([A-M])(\d+)/,'Booth $1 $2').replace(/\b(Ballrooms?|Regency) (AB|CDE)\b/g,(m,a,b)=>a+' '+[...b].join(' ')).replace(/Level 2\.5/g,'Level two and a half');
 // Recorded voice. voice/index.json maps a phrase to [pack, first byte, length]; a direction is several phrases joined into one MP3.
 // After changing any direction wording or place name, the new phrases need recording; until then they use the other voices.
 function phrases(t){
-  const up=s=>s[0].toUpperCase()+s.slice(1),out=[];
-  for(let s of words(t).replace(/Booth ([A-M])(\d)/g,'Booth $1 $2').split(/(?<=\.)\s+/)){
-    if(!s)continue;if(!s.endsWith('.'))s+='.';
-    let m=/^(Leave .+) and ((?:head|go|turn|look|follow) .+)$/.exec(s);if(m){out.push(...booths(m[1]+'.'));s=up(m[2])}
-    m=/^(At the top|At the bottom|At the end of the walkway|From the elevator|Once inside|Outside Hall B), (.+)$/.exec(s);if(m){out.push(m[1]+',');s=up(m[2])}
-    out.push(...booths(s));
-  }
-  return out;
+  const s=words(t).replace(/Booth ([A-M])(\d)/g,'Booth $1 $2').replace(/Leave Booth [A-M] \d+/,'Leave your booth');
+  return s.split(/(?<=\.)\s+/).filter(Boolean).flatMap(x=>booths(x.endsWith('.')?x:x+'.'));
 }
+// Whole sentences are recorded, except that a booth number is its own clip.
 const booths=s=>{const m=/^(.*?) ?(Booth [A-M] \d+)(?: is (on your (?:left|right)))?\.$/.exec(s);return m?[m[1]&&m[1]+'...',m[2]+'.',m[3]&&'O'+m[3].slice(1)+'.'].filter(Boolean):[s]};
 const packs={},player=new Audio();let turnNo=0;
 const pack=n=>packs[n]??=fetch('voice/'+n).then(r=>{if(!r.ok)throw 0;return n.endsWith('.json')?r.json():r.arrayBuffer()}).catch(e=>{delete packs[n];throw e});
@@ -233,6 +250,8 @@ async function recorded(t){
   const b=await Promise.all(at.map(a=>pack(a[0]+'.mp3')));
   return new Blob(at.map((a,i)=>b[i].slice(a[1],a[1]+a[2])),{type:'audio/mpeg'});
 }
+// Fetch this step's clips and the next one's early, so the voice starts at once.
+const warm=()=>[S.step,S.step+1].forEach(i=>{if(D[i])recorded(D[i].t+(D[i].h?' '+D[i].h:'')).catch(()=>{})});
 const QUIET='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
 function hush(){turnNo++;player.pause();try{voice?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 async function say(t){
@@ -670,7 +689,7 @@ function draw(){
   $('level').textContent=F[f].n;
   $('count').textContent=end?'You made it':`Step ${S.step+1} of ${D.length}${ev?', starts '+tm(ev.a):''}`;
   $('now').innerHTML=end?`You're at ${esc(ev?ev.room:to.name)}`:esc(c.t)+(c.h?`<small>${esc(c.h)}</small>`:'');
-  $('next').textContent=end?'Go somewhere else':S.step===D.length-1?"I'm there":'Done, next step';$('prev').disabled=!S.step;
+  $('next').textContent=end?'Go somewhere else':S.step===D.length-1?"I'm there":'Done, next step';$('prev').disabled=!S.step;warm();
 }
 const show=v=>{S.view=v;S.lv=null;$('find').value='';draw();scrollTo(0,0)};
 function choose(id,ev=null){
