@@ -1,4 +1,4 @@
-# Find My Event
+# MASNAV
 
 An unofficial phone wayfinding page for MASCON at McCormick Place and the Hyatt Regency in Chicago.
 Pick an event, room or booth, say where you are, and follow the steps on the map, read aloud if you like.
